@@ -11,32 +11,24 @@
  */
 class Solution {
 public:
+    vector<int> inorderTraversal(TreeNode* root) {
+        vector<int> ans;
+        stack<TreeNode*> st;
 
-vector<int> inorderTraversal(TreeNode* root) {
+        TreeNode* curr = root;
 
-    vector<int> ans;
-    stack<TreeNode*> st;
-
-    TreeNode* curr = root;
-
-    while(curr != NULL || !st.empty()) {
-
-        // Left side mein jao
-        while(curr != NULL) {
+        while(curr != NULL || !st.empty()){
+           
+           while(curr != NULL){
             st.push(curr);
-            curr = curr->left;
+            curr = curr -> left;
+           }
+
+            curr = st.top();
+            st.pop();
+            ans.push_back(curr-> val);
+            curr = curr -> right;
         }
-
-        // Leftmost node nikalo
-        curr = st.top();
-        st.pop();
-
-        ans.push_back(curr->val);
-
-        // Ab right subtree
-        curr = curr->right;
+        return ans;
     }
-
-    return ans;
-}
-    };
+};
