@@ -15,7 +15,7 @@ public:
         vector<vector<int>> ans;
 
         if(root == NULL) return ans;
-
+        
         queue<TreeNode*> q;
         q.push(root);
 
@@ -24,7 +24,7 @@ public:
 
             vector<int> level;
 
-            for(int i =0; i<size; i++){
+            for(int i = 0; i<size; i++){
                 TreeNode* node = q.front();
                 q.pop();
 
@@ -40,6 +40,6 @@ public:
             }
             ans.push_back(level);
         }
-        return ans;
+               return ans;
     }
 };
